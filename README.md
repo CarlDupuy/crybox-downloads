@@ -1,4 +1,4 @@
-# CryBox : téléchargements
+# CryBox downloads
 
-Versions signées de CryBox et jeux gratuits, lus par l'écran Téléchargements de la console.
-Prototype : rien n'est encore publié.
+Signed CryBox releases and free games, read by the Downloads screen of the console.
+Prototype: nothing has been published yet.

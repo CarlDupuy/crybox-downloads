@@ -1,0 +1,19 @@
+# Checks that a protected step really waits for an approval. The secret is a fake one.
+name: Approval test
+on: workflow_dispatch
+permissions: {}
+jobs:
+  without-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ -z "$S" ] && echo "secret absent outside the environment"'
+        env:
+          S: ${{ secrets.TEST }}
+  with-approval:
+    needs: without-approval
+    runs-on: ubuntu-latest
+    environment: signing
+    steps:
+      - run: '[ -n "$S" ] && echo "secret received"'
+        env:
+          S: ${{ secrets.TEST }}
